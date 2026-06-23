@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BEYOND GOD MODE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+overflow:hidden;
+font-family:'Poppins',sans-serif;
+background:black;
+color:white;
+}
+
+/* LAYERS */
+.layer1,.layer2,.layer3{
+position:absolute;
+width:100%;
+height:100%;
+}
+
+.layer1{
+background: radial-gradient(circle at 20% 20%, #ff4d8d33, transparent 40%),
+            radial-gradient(circle at 80% 80%, #6366f133, transparent 40%);
+animation:move 12s infinite alternate;
+}
+
+@keyframes move{
+from{transform:scale(1);}
+to{transform:scale(1.2);}
+}
+
+/* PARTICLES */
+.p{
+position:absolute;
+width:4px;
+height:4px;
+background:pink;
+border-radius:50%;
+opacity:0.6;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{transform:translateY(110vh);}
+}
+
+/* CENTER */
+.center{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.card{
+max-width:700px;
+padding:25px;
+background:rgba(255,255,255,0.06);
+backdrop-filter:blur(20px);
+border-radius:18px;
+border:1px solid rgba(255,255,255,0.1);
+animation:fade 1s ease;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+h2{margin-bottom:10px;}
+
+p{
+white-space:pre-line;
+line-height:1.8;
+font-size:15px;
+}
+
+/* BUTTONS */
+button{
+margin:5px;
+padding:10px 14px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-family:'Poppins';
+}
+
+.next{background:#ff4d8d;color:white;}
+.ghost{background:transparent;border:1px solid white;color:white;}
+
+</style>
+</head>
+
+<body>
+
+<div class="layer1"></div>
+
+<div class="center">
+<div class="card">
+<h2 id="t">Scene 1</h2>
+<p id="p"></p>
+
+<div>
+<button class="next" onclick="next()">Next</button>
+</div>
+
+</div>
+</div>
+
+<script>
+
+/* PARTICLES */
+for(let i=0;i<40;i++){
+let d=document.createElement("div");
+d.className="p";
+d.style.left=Math.random()*100+"vw";
+d.style.animationDuration=(3+Math.random()*5)+"s";
+document.body.appendChild(d);
+}
+
+/* STORY ENGINE */
+let s=[
+`I'm not here to force anything...
+just to feel what was never said.`,
+
+`Tujhe chand likhu...
+ya apni khamoshi?`,
+
+`Har lafz ek yaad hai...
+jo kabhi puri nahi hui.`,
+
+`Akhri sawal...
+kya main intezaar kar sakta hu?`
+];
+
+let i=0;
+
+function type(txt,cb){
+let el=document.getElementById("p");
+el.innerHTML="";
+let j=0;
+
+let x=setInterval(()=>{
+el.innerHTML=txt.slice(0,j);
+j++;
+if(j>txt.length){
+clearInterval(x);
+cb();
+}
+},20);
+}
+
+function load(){
+document.getElementById("t").innerText="Scene "+(i+1);
+type(s[i],()=>{});
+}
+
+function next(){
+i++;
+if(i<s.length){
+load();
+}
+else{
+document.querySelector(".card").innerHTML=`
+<h2>...</h2>
+<p>This was never about answers.<br>Only feelings that stayed.</p>
+<button class='ghost' onclick='location.reload()'>Replay</button>
+`;
+}
+}
+
+load();
+
+</script>
+
+</body>
+</html>
